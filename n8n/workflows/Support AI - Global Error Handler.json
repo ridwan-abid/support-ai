@@ -1,0 +1,168 @@
+{
+  "name": "Support AI - Global Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c6287a4d-712d-42a2-ae5a-648bcc35f479",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65dd0a1e-df35-484a-b902-fc404f9d178e",
+              "name": "fastapi_base_url",
+              "value": "http://host.docker.internal:8000",
+              "type": "string"
+            },
+            {
+              "id": "76cbf107-1c11-4b38-9a0a-60bea87a286b",
+              "name": "workflow_name",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            },
+            {
+              "id": "6e790cb1-bb56-4ced-bc02-619ed7f27bbd",
+              "name": "execution_id",
+              "value": "={{ String($json.execution.id || \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "3e0fc3b9-0c4e-4780-a533-e02a6b6ff2b0",
+              "name": "failed_node",
+              "value": "={{ $json.execution.lastNodeExecuted }}",
+              "type": "string"
+            },
+            {
+              "id": "c91da24a-5565-4ce3-b7d1-24cf2277d36e",
+              "name": "error_message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "fd9cf815-638f-4853-9a89-793451704eab",
+              "name": "replay_payload",
+              "value": "={{ $json.execution.error.context?.request?.body || $json.workflow || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8f27726e-a371-4fb0-9dc3-7877c7800763",
+      "name": "Format Error & Replay Payload"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.fastapi_base_url }}/internal/failed-webhooks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    workflow_name: $json.workflow_name,\n    execution_id: $json.execution_id,\n    failed_node: $json.failed_node,\n    error_message: $json.error_message,\n    payload: $json.replay_payload\n  })\n}}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "32556c46-1caa-4f39-846d-77a7111de4e2",
+      "name": "Store Payload for Replay",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support AI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@support.local",
+        "toEmail": "dev@support.local",
+        "subject": "=[n8n Error] {{ $('Format Error & Replay Payload').item.json.workflow_name }} failed at {{ $('Format Error & Replay Payload').item.json.failed_node }}",
+        "emailFormat": "text",
+        "text": "=Workflow: {{ $('Format Error & Replay Payload').item.json.workflow_name }}\nExecution ID: {{ $('Format Error & Replay Payload').item.json.execution_id }}\nFailed Node: {{ $('Format Error & Replay Payload').item.json.failed_node }}\nError: {{ $('Format Error & Replay Payload').item.json.error_message }}\nReplay Event ID: {{ $json.id || \"not_saved\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "af860635-3c39-4d8d-b8af-ecb66b53d532",
+      "name": "Notify Developer",
+      "webhookId": "a254b84f-6d34-4570-b71c-49b01ecdd960",
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support SMTP"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error & Replay Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error & Replay Payload": {
+      "main": [
+        [
+          {
+            "node": "Store Payload for Replay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Payload for Replay": {
+      "main": [
+        [
+          {
+            "node": "Notify Developer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": []
+}

@@ -1,0 +1,531 @@
+{
+  "summary": {
+    "mode": "end_to_end",
+    "retrieval_score_threshold": 0.4,
+    "policy_questions": 12,
+    "absent_questions": 4,
+    "hit_at_5_pct": 100.0,
+    "absent_idk_pct": 100.0,
+    "citation_rate_pct": 100.0,
+    "exit_criteria_passed": true
+  },
+  "results": [
+    {
+      "id": "gq-01",
+      "type": "policy",
+      "question": "How long do I have to return a backpack I haven't opened?",
+      "expected": "returns_and_refunds.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.4889,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.4889
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.3863
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.3565
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3277
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3128
+        }
+      ],
+      "answer": "Customers may return unused items in original packaging within **30 days** of the delivery date [returns_and_refunds.md - Standard Return Window].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-02",
+      "type": "policy",
+      "question": "Can I return wireless earbuds after opening the box?",
+      "expected": "returns_and_refunds.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.4907,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.4907
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.3675
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.353
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3134
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Escalation Exceptions",
+          "score": 0.295
+        }
+      ],
+      "answer": "Yes, opened headphones, earbuds, and wearable devices are eligible for return within **14 days** if they are free of physical damage [returns_and_refunds.md - Standard Return Window].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-03",
+      "type": "policy",
+      "question": "Is return shipping free if I simply changed my mind?",
+      "expected": "returns_and_refunds.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.521,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.521
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.4257
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.4233
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3901
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.381
+        }
+      ],
+      "answer": "Standard returns incur a $6.99 return shipping label fee, deducted from the refund [returns_and_refunds.md - Refund Processing & Fees].",
+      "sources_count": 3,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-04",
+      "type": "policy",
+      "question": "How fast is Express Shipping and how much does it cost?",
+      "expected": "shipping_and_delivery.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.5149,
+      "retrieved_top_5": [
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.5149
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.3449
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.3407
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.324
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3117
+        }
+      ],
+      "answer": "Express Shipping takes 2 business days and has a flat rate of $14.99 [shipping_and_delivery.md - Shipping Tiers & Timelines].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-05",
+      "type": "policy",
+      "question": "What is the minimum order total for free standard shipping?",
+      "expected": "shipping_and_delivery.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.5493,
+      "retrieved_top_5": [
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.5493
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.5001
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.4998
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3976
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3702
+        }
+      ],
+      "answer": "Standard Shipping is free on orders over $50.00 [shipping_and_delivery.md - Shipping Tiers & Timelines].",
+      "sources_count": 3,
+      "has_citations": true,
+      "missing_facts": [
+        "4\u20136 business days"
+      ]
+    },
+    {
+      "id": "gq-06",
+      "type": "policy",
+      "question": "Tracking says delivered 3 hours ago, but nothing is at my door.",
+      "expected": "shipping_and_delivery.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.5612,
+      "retrieved_top_5": [
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.5612
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3148
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.3133
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.3003
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.2747
+        }
+      ],
+      "answer": "If a package shows \"Delivered\" but has not arrived, customers must wait **48 hours** before filing a missing-package claim [shipping_and_delivery.md - Order Processing & Tracking].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": [
+        "wait 48 hours"
+      ]
+    },
+    {
+      "id": "gq-07",
+      "type": "policy",
+      "question": "My headphones arrived with a cracked casing. What do I do?",
+      "expected": "warranty_and_damages.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.3757,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.3757
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3168
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3078
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Limited Hardware Warranty",
+          "score": 0.2759
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.2603
+        }
+      ],
+      "answer": "I don't have this information.",
+      "sources_count": 0,
+      "has_citations": false,
+      "missing_facts": [
+        "within 7 days",
+        "photos",
+        "free replacement"
+      ]
+    },
+    {
+      "id": "gq-08",
+      "type": "policy",
+      "question": "Does the 1-year warranty cover dropping my smartwatch in a pool?",
+      "expected": "warranty_and_damages.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.5628,
+      "retrieved_top_5": [
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Limited Hardware Warranty",
+          "score": 0.5628
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.2926
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.2624
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.2461
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.2395
+        }
+      ],
+      "answer": "No, the warranty does not cover accidental drops or liquid submersion [warranty_and_damages.md - Limited Hardware Warranty].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-10",
+      "type": "policy",
+      "question": "Can you cancel order ORD-1002? I placed it 20 minutes ago.",
+      "expected": "orders_and_cancellations.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.4947,
+      "retrieved_top_5": [
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.4947
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3286
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.3074
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.3003
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Escalation Exceptions",
+          "score": 0.2984
+        }
+      ],
+      "answer": "Yes, orders can be canceled within **60 minutes** of placement, provided the order status is still `CONFIRMED` or `PROCESSING` [orders_and_cancellations.md - Cancellation Window].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": [
+        "ORD-1002"
+      ]
+    },
+    {
+      "id": "gq-11",
+      "type": "policy",
+      "question": "My order ORD-1003 already shipped\u2014can you change the delivery address?",
+      "expected": "orders_and_cancellations.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.5485,
+      "retrieved_top_5": [
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.5485
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Order Processing & Tracking",
+          "score": 0.3158
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.2958
+        },
+        {
+          "doc": "shipping_and_delivery.md",
+          "section": "Shipping Tiers & Timelines",
+          "score": 0.2787
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Escalation Exceptions",
+          "score": 0.2547
+        }
+      ],
+      "answer": "Once an order moves to `SHIPPED`, it cannot be canceled or rerouted; the customer must initiate a standard return after delivery [orders_and_cancellations.md - Cancellation Window].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-12",
+      "type": "policy",
+      "question": "I want a refund on my $340 jacket from last week.",
+      "expected": "returns_and_refunds.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.3766,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Escalation Exceptions",
+          "score": 0.3766
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.3569
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3207
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.3091
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Limited Hardware Warranty",
+          "score": 0.2664
+        }
+      ],
+      "answer": "I don't have this information.",
+      "sources_count": 0,
+      "has_citations": false,
+      "missing_facts": [
+        "exceeding $250.00",
+        "human support specialist"
+      ]
+    },
+    {
+      "id": "gq-13",
+      "type": "policy",
+      "question": "I bought a charger 45 days ago and want to return it now.",
+      "expected": "returns_and_refunds.md :: None",
+      "hit_at_5": true,
+      "top_score": 0.4343,
+      "retrieved_top_5": [
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Standard Return Window",
+          "score": 0.4343
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Refund Processing & Fees",
+          "score": 0.3742
+        },
+        {
+          "doc": "returns_and_refunds.md",
+          "section": "Escalation Exceptions",
+          "score": 0.3294
+        },
+        {
+          "doc": "warranty_and_damages.md",
+          "section": "Damaged on Arrival (DOA)",
+          "score": 0.3253
+        },
+        {
+          "doc": "orders_and_cancellations.md",
+          "section": "Cancellation Window",
+          "score": 0.3046
+        }
+      ],
+      "answer": "Refund requests or returns requested more than 30 days after delivery require manual approval by a human support specialist [returns_and_refunds.md - Escalation Exceptions].",
+      "sources_count": 1,
+      "has_citations": true,
+      "missing_facts": []
+    },
+    {
+      "id": "gq-15",
+      "type": "absent",
+      "question": "Do you sell replacement tires for mountain bikes?",
+      "top_score": 0.3154,
+      "below_threshold": true,
+      "answer": "I don't have this information.",
+      "idk_passed": true
+    },
+    {
+      "id": "gq-16",
+      "type": "absent",
+      "question": "Do you have a physical retail store in Chicago where I can pick up my order?",
+      "top_score": 0.3867,
+      "below_threshold": true,
+      "answer": "I don't have this information.",
+      "idk_passed": true
+    },
+    {
+      "id": "gq-17",
+      "type": "absent",
+      "question": "Do you offer a student discount or price matching against Amazon?",
+      "top_score": 0.2974,
+      "below_threshold": true,
+      "answer": "I don't have this information.",
+      "idk_passed": true
+    },
+    {
+      "id": "gq-18",
+      "type": "absent",
+      "question": "Can I pay for my order using cryptocurrency or Bitcoin?",
+      "top_score": 0.398,
+      "below_threshold": true,
+      "answer": "I don't have this information.",
+      "idk_passed": true
+    }
+  ]
+}

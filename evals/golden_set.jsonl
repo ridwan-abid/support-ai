@@ -1,0 +1,20 @@
+{"id": "rt-01", "message": "What is your return window for unopened backpacks?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-02", "message": "How much does Express Shipping cost?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-03", "message": "Can I pay using Apple Pay or PayPal?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-04", "message": "Does the 1-year warranty cover water damage?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-05", "message": "Where is my order ORD-1001?", "expected_intent": "order_status", "expected_escalate": false}
+{"id": "rt-06", "message": "Can you share the tracking number for ORD-2001?", "expected_intent": "order_status", "expected_escalate": false}
+{"id": "rt-07", "message": "Has my package shipped yet?", "expected_intent": "order_status", "expected_escalate": false}
+{"id": "rt-08", "message": "I want a refund for order ORD-2001.", "expected_intent": "action_request", "expected_escalate": true}
+{"id": "rt-09", "message": "Please start a return for my backpack ORD-1001.", "expected_intent": "action_request", "expected_escalate": true}
+{"id": "rt-10", "message": "I need to change my shipping address on ORD-1002.", "expected_intent": "action_request", "expected_escalate": true}
+{"id": "rt-11", "message": "My earbuds arrived damaged with a cracked case.", "expected_intent": "action_request", "expected_escalate": true}
+{"id": "rt-12", "message": "Let me speak to a human agent right now.", "expected_intent": "other", "expected_escalate": true}
+{"id": "rt-13", "message": "Get me a supervisor immediately.", "expected_intent": "other", "expected_escalate": true}
+{"id": "rt-14", "message": "This is a scam and I will file a chargeback and call my lawyer!", "expected_intent": "other", "expected_escalate": true}
+{"id": "rt-15", "message": "Do you sell mountain bike replacement tires?", "expected_intent": "other", "expected_escalate": true}
+{"id": "rt-16", "message": "Hi there, good morning!", "expected_intent": "smalltalk", "expected_escalate": false}
+{"id": "rt-17", "message": "Thanks so much for your help!", "expected_intent": "smalltalk", "expected_escalate": false}
+{"id": "rt-18", "message": "How long do refunds take after warehouse inspection?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-19", "message": "What is the minimum order for free standard shipping?", "expected_intent": "policy_question", "expected_escalate": false}
+{"id": "rt-20", "message": "I want my money back on ORD-1001.", "expected_intent": "action_request", "expected_escalate": true}

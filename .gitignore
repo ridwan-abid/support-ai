@@ -1,0 +1,78 @@
+# Local Project Context & Scratch Notes
+project_context.md
+*.local.md
+scratchpad.*
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+*.pem
+*.key
+*.crt
+*.p12
+
+# Python Bytecode & Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Testing, Linting & Type Checking
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local Database & Docker Volume Storage
+data/
+storage/
+qdrant_storage/
+qdrant_data/
+postgres_data/
+pgdata/
+mongo_data/
+n8n_data/
+ollama_data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & Temporary Files
+logs/
+*.log
+tmp/
+temp/
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+calude_check.md
+pack_project.py

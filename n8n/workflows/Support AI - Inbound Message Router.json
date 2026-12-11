@@ -1,0 +1,641 @@
+{
+  "name": "Support AI - Inbound Message Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-chat",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7a5be113-399e-459e-b77a-525ef454ffb3",
+      "name": "Webhook",
+      "webhookId": "026e10e3-e15c-41a4-a1da-d518cc7322fb",
+      "alwaysOutputData": false,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Inbound Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "18cdee07-8205-4ecc-a783-57e6d20cf034",
+              "leftValue": "={{ $json.order_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "da014a92-72f4-4358-966a-fb19042f3f4d",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b055a8e4-412d-47bb-a9db-a0737f36cdd5",
+              "leftValue": "={{ $json.verification_token }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        432,
+        96
+      ],
+      "id": "4a973f38-998e-4c7d-8c75-0993adc18933",
+      "name": "Has Verification Credentials?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Normalize Payload').item.json.fastapi_base_url }}/customers/verify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"order_id\": \"{{ $json.order_id }}\",\n  \"email\": \"{{ $json.email }}\"\n}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        656,
+        -48
+      ],
+      "id": "d6721d55-f0c3-4291-8f1a-d1dd3959b7e5",
+      "name": "Verify Customer",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support AI API Key"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0f04b7f-0e66-4168-b458-81da2b6493b7",
+              "name": "fastapi_base_url",
+              "value": "http://host.docker.internal:8000",
+              "type": "string"
+            },
+            {
+              "id": "3083a879-6569-48cd-a858-c47f8ff8f288",
+              "name": "channel",
+              "value": "={{ $json.body.channel || \"web\" }}",
+              "type": "string"
+            },
+            {
+              "id": "ebe71030-7069-47aa-9289-279fa8b342eb",
+              "name": "customer_ref",
+              "value": "={{ $json.body.customer_ref || 'anonymous'}}",
+              "type": "string"
+            },
+            {
+              "id": "b7d2035b-c116-4ab4-a3cc-b7269ae0f17d",
+              "name": "message",
+              "value": "={{ ($json.body.text || $json.body.message || \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "5e1e213e-9c5c-4ecf-8045-da0c3c30113b",
+              "name": "message_id",
+              "value": "={{ $json.body.message_id || $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69dc01e3-4d33-43d7-ad6a-0489f6963fb5",
+              "name": "conversation_id",
+              "value": "={{ $json.body.conversation_id || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d33b3858-e13f-4ffa-a3e7-3e0346991e76",
+              "name": "order_id",
+              "value": "={{ ($json.body.order_id || \"\").trim().toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "9018c4b5-fd53-4588-bd16-19f2461dfab9",
+              "name": "email",
+              "value": "={{ ($json.body.email || \"\").trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "b7a950bc-c4f2-4801-ad7f-44c48356ddf2",
+              "name": "verification_token",
+              "value": "={{ $json.body.verification_token || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3edf738e-732b-4ade-845d-edc99c153f11",
+              "name": "n8n_base_url",
+              "value": "http://localhost:5678",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "977db847-7353-4ff1-adb1-4721f28caaef",
+      "name": "Normalize Payload"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f921b79d-b6ea-4ff5-9221-ede63faaeb70",
+              "name": "fastapi_base_url",
+              "value": "={{ $('Normalize Payload').item.json.fastapi_base_url }}",
+              "type": "string"
+            },
+            {
+              "id": "9780cf02-4a00-477d-a7f6-3ccc5288e7bd",
+              "name": "channel",
+              "value": "={{ $('Normalize Payload').item.json.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "780ad0e2-4fa2-497a-a1c2-436449343bc9",
+              "name": "customer_ref",
+              "value": "={{ $('Normalize Payload').item.json.customer_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "7b483b15-ba7a-4a67-bf69-80fdb5267232",
+              "name": "message",
+              "value": "={{ $('Normalize Payload').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "bba317a1-9cec-43c3-86bf-c5e08f2d5f37",
+              "name": "message_id",
+              "value": "={{ $('Normalize Payload').item.json.message_id }}",
+              "type": "string"
+            },
+            {
+              "id": "88279942-7e6f-4952-a9c0-7740001d55f0",
+              "name": "conversation_id",
+              "value": "={{ $('Normalize Payload').item.json.conversation_id }}",
+              "type": "string"
+            },
+            {
+              "id": "7f704bc5-7bb2-4ff9-8fba-d9fe4c020e7f",
+              "name": "verification_token",
+              "value": "={{ $json.verification_token || $('Normalize Payload').item.json.verification_token || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -112
+      ],
+      "id": "535c5761-68ab-4135-9ea9-40ad4c18f518",
+      "name": "Merge Verification Token"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1152,
+        48
+      ],
+      "id": "21dec296-10b7-47a0-b67a-de2b4611ada6",
+      "name": "Combine Branches"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.fastapi_base_url }}/support/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.message_id }}"
+            },
+            {
+              "name": "X-Verification-Token",
+              "value": "={{ $json.verification_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    channel: $json.channel,\n    customer_ref: $json.customer_ref,\n    message: $json.message,\n    message_id: $json.message_id,\n    conversation_id: $json.conversation_id || null\n  })\n}}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1376,
+        48
+      ],
+      "id": "68a8cb37-1094-48ae-87d2-1d86f7356515",
+      "name": "Call Support AI",
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support AI API Key"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  JSON.stringify({\n    conversation_id: $json.conversation_id ?? \"\",\n    message_id: $json.message_id ?? \"\",\n    action: $json.action ?? \"reply\",\n    reply: $json.reply ?? \"\",\n    verified: Boolean($json.verified),\n    verification_token: $('Combine Branches').item.json.verification_token ?? \"\",\n    escalation_priority: $json.escalation_priority ?? null\n  }, null, 2)\n}}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2016,
+        -176
+      ],
+      "id": "2d487640-3241-4724-8d96-61cf98706c3c",
+      "name": "Return Chat Response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  JSON.stringify({\n    conversation_id: $('Normalize Payload').item.json.conversation_id || \"\",\n    message_id: $('Normalize Payload').item.json.message_id,\n    action: \"escalate\",\n    reply: \"Our AI assistant is taking longer than expected. Your message has been saved and queued for a human specialist.\",\n    verified: false,\n    escalation_priority: \"normal\"\n  })\n}}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1792,
+        208
+      ],
+      "id": "b4114dce-724d-437f-9b25-3947dbb6ca5a",
+      "name": "Respond Slow LLM Fallback"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "reply",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "05e9f92b-29aa-4a7b-a312-9ad947e09d18"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reply"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2183b7b6-1cc0-47a4-8d61-0b924a73770d",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "escalate",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "escalate"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1584,
+        -32
+      ],
+      "id": "35e71db1-6587-4a08-8fd9-6401b1e353ea",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Normalize Payload').item.json.fastapi_base_url }}/internal/failed-webhooks",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    workflow_name: $workflow.name,\n    execution_id: $execution.id,\n    failed_node: \"Call Support AI\",\n    error_message: $json.error?.message || \"LLM timeout or backend error\",\n    payload: {\n      channel: $('Normalize Payload').item.json.channel,\n      customer_ref: $('Normalize Payload').item.json.customer_ref,\n      message: $('Normalize Payload').item.json.message,\n      message_id: $('Normalize Payload').item.json.message_id,\n      conversation_id: $('Normalize Payload').item.json.conversation_id || null,\n      order_id: $('Normalize Payload').item.json.order_id || \"\",\n      email: $('Normalize Payload').item.json.email || \"\"\n    }\n  })\n}}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1568,
+        160
+      ],
+      "id": "09bb944f-3b28-45c2-89e3-14ff130682ab",
+      "name": "Store Slow LLM Payload",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support AI API Key"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Normalize Payload').item.json.n8n_base_url }}/webhook/support-escalate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    conversation_id: $json.conversation_id,\n    customer_id: $json.customer_id || $('Normalize Payload').item.json.customer_ref,\n    channel: $('Normalize Payload').item.json.channel,\n    order_id: $json.escalated_order_id || $('Normalize Payload').item.json.order_id || \"N/A\",\n    escalation_priority: $json.escalation_priority || \"normal\",\n    escalation_reason: $json.escalation_reason || \"manual_review\",\n    escalation_summary: $json.escalation_summary || \"\",\n    text: $('Normalize Payload').item.json.message\n  })\n}}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1984,
+        80
+      ],
+      "id": "9a3f1bdd-d8b4-4a17-9c1f-bd42832a1cdd",
+      "name": "Call Escalation Workflow",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Inbound Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  JSON.stringify({\n    conversation_id: $('Call Support AI').item.json.conversation_id,\n    message_id: $('Call Support AI').item.json.message_id,\n    action: \"escalate\",\n    reply: $('Call Support AI').item.json.reply,\n    verified: Boolean($('Call Support AI').item.json.verified),\n    verification_token: $('Combine Branches').item.json.verification_token ?? \"\",\n    escalation_priority: $('Call Support AI').item.json.escalation_priority ?? \"normal\",\n    escalation_notified: Boolean($json.escalated)\n  })\n}}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2208,
+        80
+      ],
+      "id": "b0e6f8de-752f-4cee-99a8-cc8058c67e03",
+      "name": "Return Escalation Response"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Verification Credentials?": {
+      "main": [
+        [
+          {
+            "node": "Verify Customer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine Branches",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Normalize Payload": {
+      "main": [
+        [
+          {
+            "node": "Has Verification Credentials?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Customer": {
+      "main": [
+        [
+          {
+            "node": "Merge Verification Token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Verification Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Verification Token": {
+      "main": [
+        [
+          {
+            "node": "Combine Branches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Branches": {
+      "main": [
+        [
+          {
+            "node": "Call Support AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Support AI": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Store Slow LLM Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Return Chat Response": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Return Chat Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Escalation Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Slow LLM Payload": {
+      "main": [
+        [
+          {
+            "node": "Respond Slow LLM Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Escalation Workflow": {
+      "main": [
+        [
+          {
+            "node": "Return Escalation Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "CccAjy28GI2rprhl",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": []
+}

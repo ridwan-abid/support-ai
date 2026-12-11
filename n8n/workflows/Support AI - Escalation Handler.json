@@ -1,0 +1,182 @@
+{
+  "name": "Support AI - Escalation Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-escalate",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "72ed292b-c262-492d-8256-d75a464bc52b",
+      "name": "Escalation Webhook",
+      "webhookId": "650d695e-30c0-4422-b64a-efc1fc01af9c",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Inbound Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bde3f13b-e584-473f-a443-b2366dd21a2b",
+              "name": "conversation_id",
+              "value": "={{ $json.body.conversation_id || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "8a5c57ab-d21d-4539-be71-df0e1a2776ba",
+              "name": "customer_id",
+              "value": "={{ $json.body.customer_id || $json.body.customer_ref || \"unknown\" }}",
+              "type": "string"
+            },
+            {
+              "id": "09a1b2c0-de40-44d7-b8fe-ef1c03af35d3",
+              "name": "channel",
+              "value": "={{ $json.body.channel || \"web\" }}",
+              "type": "string"
+            },
+            {
+              "id": "c2820e79-7f8e-47f0-936d-616b4b759ec8",
+              "name": "order_id",
+              "value": "={{ $json.body.order_id || \"N/A\" }}",
+              "type": "string"
+            },
+            {
+              "id": "baa6e0b1-3760-43e5-95a9-a5ea9b4ee68c",
+              "name": "priority",
+              "value": "={{ ($json.body.escalation_priority || \"normal\").toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "064d1845-9c0b-4770-baa1-6669aa11d5c3",
+              "name": "reason",
+              "value": "={{ $json.body.escalation_reason || \"manual_review\" }}",
+              "type": "string"
+            },
+            {
+              "id": "ddb7ec66-8029-4123-9ffc-9c5c9ee609ef",
+              "name": "summary",
+              "value": "={{ $json.body.escalation_summary || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "99309e79-a3a9-4819-885d-becb578bfb64",
+              "name": "text",
+              "value": "={{ $json.body.text || $json.body.message || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ea94045a-4244-4fa9-895a-6e8cb4cfad58",
+      "name": "Format Escalation Case"
+    },
+    {
+      "parameters": {
+        "fromEmail": "bot@support.local",
+        "toEmail": "agent@support.local",
+        "subject": "=[{{ $json.priority }} Escalation] Order {{ $json.order_id }} - {{ $json.reason }}",
+        "emailFormat": "text",
+        "text": "=Priority: {{ $json.priority }}\nConversation ID: {{ $json.conversation_id }}\nCustomer ID: {{ $json.customer_id }} ({{ $json.channel }})\nOrder ID: {{ $json.order_id }}\nReason: {{ $json.reason }}\n\nSummary:\n{{ $json.summary }}\n\nCustomer Message:\n{{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "e07f81be-eab0-4503-839b-42b375514508",
+      "name": "Send an Email",
+      "webhookId": "e076fff8-5a73-4fa1-9e99-6e8ef75251bb",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Support SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{\n  JSON.stringify({\n    escalated: true,\n    notified_via: \"email\",\n    conversation_id: $('Format Escalation Case').item.json.conversation_id,\n    priority: $('Format Escalation Case').item.json.priority\n  })\n}}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "40d95a1a-12c9-4666-bd7a-19b93086a44e",
+      "name": "Confirm Escalation"
+    }
+  ],
+  "connections": {
+    "Escalation Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Escalation Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Escalation Case": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Confirm Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": []
+}
